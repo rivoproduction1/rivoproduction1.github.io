@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RIVO Production</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Khaled Hassan · RIVO Production. Video editor and videographer creating cinematic films for restaurants, cafés, clinics, brands, companies, events and educators.">
+<!-- Link preview (WhatsApp, Instagram, Facebook). Once the site is online, change
+     "media/share.jpg" below to the full address, e.g. https://YOUR-DOMAIN/media/share.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="RIVO Production">
+<meta property="og:title" content="Khaled Hassan · RIVO Production">
+<meta property="og:description" content="Video editor and videographer. Creating visual stories through cinematic filmmaking.">
+<meta property="og:url" content="https://rivoproduction1.github.io/">
+<meta property="og:image" content="https://rivoproduction1.github.io/media/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<script>
+/* Runs before anything is drawn: remembers the language and whether the intro was already shown */
+(function (d) {
+  var lang = (location.search.match(/[?&]lang=(ar|en)\b/) || [])[1], seen;
+  try { lang = lang || localStorage.getItem("rivo-lang"); seen = sessionStorage.getItem("rivo-intro"); sessionStorage.setItem("rivo-intro", 1); } catch (e) {}
+  d.classList.add("js");
+  if (seen) d.classList.add("seen");
+  if (lang === "ar") { d.lang = "ar"; d.dir = "rtl"; d.classList.add("wait"); setTimeout(function () { d.classList.remove("wait"); }, 3000); }
+})(document.documentElement);
+</script><meta name="theme-color" content="#1C110B">
+<link rel="icon" href="media/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="media/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=Cormorant+Garamond:ital,wght@1,400;1,500&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+/* Plan: chocolate studio dark for hero/contact, ivory paper for the work, copper as the single accent. Layout: a lit stage (portrait + titles), then a contact sheet of films. */
+:root{--choco:#1C110B;--brown:#3A2417;--umber:#6B4630;--copper:#C68A5C;--copper-deep:#A86A40;--ivory:#F4EDE0;--paper:#EAE0CD;--ink:#2A1B12;--line:rgba(42,27,18,.16);--display:"Sora",system-ui,sans-serif;--serif:"Cormorant Garamond",Georgia,serif;--body:"Instrument Sans",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,monospace;--ease:cubic-bezier(.2,.7,.2,1);color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{background:var(--ivory);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+[hidden]{display:none!important}
+img,video{display:block;max-width:100%}
+a{color:inherit}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--copper);outline-offset:3px;border-radius:2px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.mono{font-family:var(--mono);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:12px;padding:14px 26px;border-radius:999px;border:1px solid var(--copper);text-decoration:none;font-size:14px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease)}
+.btn:hover{background:var(--copper);color:var(--choco);transform:translateY(-2px)}
+.btn:active,.tab:active,.pl-ctrl button:active,.ch:active{scale:.97}
+/* Scroll reveals. Without JavaScript everything is simply visible. */
+.rv{transition:opacity .9s var(--ease),translate .9s var(--ease);transition-delay:calc(var(--i,0)*.09s)}
+.js .rv:not(.in){opacity:0;translate:0 28px}
+.rv h2{transition:clip-path 1.1s var(--ease) .1s,translate 1.1s var(--ease) .1s;clip-path:inset(-.3em -.3em)}
+.js .rv:not(.in) h2{clip-path:inset(-.3em -.3em 100%);translate:0 .35em}
+.js .stag:not(.in)>*{opacity:0}
+.stag.in>*{animation:up .8s var(--ease) backwards}
+.stag>:nth-child(2){animation-delay:.08s}.stag>:nth-child(3){animation-delay:.16s}.stag>:nth-child(4){animation-delay:.24s}.stag>:nth-child(5){animation-delay:.32s}.stag>:nth-child(n+6){animation-delay:.4s}
+@keyframes up{from{opacity:0;translate:0 24px}}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.45s}
+/* Arabic: English fonts stay first for Latin names, Arabic letters fall through to the Arabic fonts */
+.wait body{visibility:hidden}
+:root[lang=ar]{--display:"Sora","Alexandria",system-ui,sans-serif;--body:"Instrument Sans","IBM Plex Sans Arabic",system-ui,sans-serif;--serif:"Cormorant Garamond","Amiri",serif;--mono:"Alexandria",sans-serif}
+:root[lang=ar] :is(h1,h2,h3,p,span,a,li,label,button,em):not(.feat-n,.feat-n *){letter-spacing:0}
+[lang=ar] :is(h1,h2){line-height:1.35}
+[lang=ar] h3{line-height:1.45}
+[lang=ar] body{line-height:1.8}
+[lang=ar] em{font-style:normal}
+[lang=ar] .mono{font-size:13px}
+.logo,.rec,.dur,.val,.feat-n,.years b{direction:ltr}
+.val{unicode-bidi:isolate}
+[dir=rtl] :is(.feat-n,.years b){text-align:right}
+</style>
+</head>
+<body>
+
+<!-- ===================== INTRO (about a second, once per visit, never blocks the page) ===================== -->
+<style>
+:root{--d0:.8s}.seen{--d0:.05s}
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:none;animation:gone 0s 1.5s forwards}
+.seen .loader{display:none}
+.loader::before,.loader::after{content:"";position:absolute;inset:0 0 50%;background:var(--choco);animation:lift .7s cubic-bezier(.7,0,.2,1) .75s forwards}
+.loader::after{inset:calc(50% - 1px) 0 0;animation-name:drop}
+.loader div{position:relative;z-index:1;width:clamp(150px,18vw,230px);color:#F3DCC0;animation:fadeout .25s .72s forwards}
+.loader svg{display:block;width:100%;fill:currentColor;animation:wipe .6s cubic-bezier(.6,0,.2,1) backwards}
+.loader i{display:block;height:1px;margin-top:18px;background:var(--copper);animation:draw .65s cubic-bezier(.6,0,.2,1) backwards}
+@keyframes lift{to{transform:translateY(-101%)}}
+@keyframes drop{to{transform:translateY(101%)}}
+@keyframes fadeout{to{opacity:0}}
+@keyframes gone{to{visibility:hidden}}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes draw{from{transform:scaleX(0)}}
+</style>
+<div class="loader" aria-hidden="true"><div><svg class="word" viewBox="60 52 1248 339" aria-hidden="true"><path fill-rule="evenodd" d="M60 52H290A106 106 0 0 1 308 262L405 390H307L176 204H274A42.5 42.5 0 0 0 274 119H60ZM60 204H158L201 266H137V390H60ZM462 52H540V390H462ZM584 52H674L777 307L880 52H970L827 390H730ZM1138 52a169.5 169.5 0 1 0 0 339a169.5 169.5 0 1 0 0-339ZM1081 130L1241 222L1081 315Z"/></svg><i></i></div></div>
+
+<!-- ===================== HEADER ===================== -->
+<style>
+.site-head{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,border-color .4s;border-bottom:1px solid transparent}
+.site-head.solid{background:rgba(28,17,11,.88);backdrop-filter:blur(10px);border-color:rgba(244,237,224,.1)}
+.site-head .wrap{height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px;color:var(--ivory)}
+.logo{display:block;width:var(--logo-w);text-decoration:none;line-height:1;color:#F3DCC0}
+.logo .word{display:block;width:100%;height:auto;fill:currentColor}
+.logo .sub{display:flex;justify-content:space-between;margin-top:5.5%;font-family:var(--display);font-weight:400;font-size:calc(var(--logo-w)*.075)}
+.logo-sm{--logo-w:92px}
+.nav{display:flex;gap:30px;margin-inline-start:auto}
+.nav a{text-decoration:none;font-size:14px;letter-spacing:.06em;opacity:.75;transition:opacity .2s,color .2s;position:relative}
+.nav a:hover,.nav a.on{opacity:1;color:var(--copper)}
+.nav a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:var(--copper);scale:0 1;transform-origin:left;transition:scale .45s var(--ease)}
+[dir=rtl] .nav a::after{transform-origin:right}
+.nav a:hover::after,.nav a.on::after{scale:1 1}
+.lang{display:flex;align-items:center;gap:2px;margin-inline-start:14px;direction:ltr;color:rgba(244,237,224,.4)}
+.lang button{min-width:36px;height:44px;font-family:var(--display);font-size:13px;color:rgba(244,237,224,.75);transition:color .3s}
+.lang button:hover{color:var(--ivory)}
+.lang button[aria-pressed=true]{color:var(--copper);font-weight:600}
+.menu-btn{display:none;width:44px;height:44px;place-items:center}
+.menu-btn span{display:block;width:22px;height:1.5px;background:var(--ivory);box-shadow:0 7px 0 var(--ivory),0 -7px 0 var(--ivory)}
+/* Keeps the menu clear of the portrait */
+@media(max-width:1180px){.nav{gap:18px}.nav a{font-size:13px}}
+[dir=rtl] .nav{margin-inline-start:44px}[dir=rtl] .lang{margin-inline-start:auto}
+@media(max-width:980px){
+ .menu-btn{display:grid}
+ [dir=rtl] .nav{margin:0}
+ .lang{margin-inline-start:auto}
+ .nav{position:fixed;inset:68px 0 auto;flex-direction:column;gap:0;background:var(--choco);padding:8px 24px 24px;transform:translateY(-120%);visibility:hidden;transition:transform .45s var(--ease),visibility .45s}
+ .nav.open{transform:none;visibility:visible}
+ .nav a::after{display:none}
+ .nav.open a{animation:up .5s var(--ease) backwards}
+ .nav.open a:nth-child(2){animation-delay:.05s}.nav.open a:nth-child(3){animation-delay:.1s}.nav.open a:nth-child(4){animation-delay:.15s}.nav.open a:nth-child(5){animation-delay:.2s}
+ .nav a{padding:14px 0;border-bottom:1px solid rgba(244,237,224,.1);font-size:18px;opacity:1}
+ .nav a.on::after{display:none}
+}
+</style>
+<header class="site-head" id="head">
+ <div class="wrap">
+  <a class="logo logo-sm" href="#home" aria-label="RIVO Production, back to top" data-ar-label="RIVO Production، العودة إلى الأعلى" data-logo></a>
+  <nav class="nav" id="nav" aria-label="Main" data-ar-label="القائمة الرئيسية">
+   <a href="#home" data-ar="الرئيسية">Home</a><a href="#work" data-ar="أعمال مختارة">Selected Work</a><a href="#categories" data-ar="التصنيفات">Categories</a><a href="#about" data-ar="نبذة عني">About Me</a><a href="#contact" data-ar="تواصل معي">Contact</a>
+  </nav>
+  <div class="lang" role="group" aria-label="Language / اللغة"><button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="true">EN</button><span aria-hidden="true">|</span><button type="button" data-lang="ar" lang="ar" aria-label="العربية" aria-pressed="false">AR</button></div>
+  <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="nav"><span></span></button>
+ </div>
+</header>
+
+<main>
+<!-- ===================== HERO ===================== -->
+<style>
+/* Hero: the portrait leads. --h is the hero height; every size below follows it, so the composition holds at any width. */
+.hero{--h:clamp(540px,70vw,125svh);position:relative;overflow:hidden;background:radial-gradient(ellipse 46% 62% at 28% 46%,#8A5530 0%,#5A321B 48%,transparent 100%),radial-gradient(ellipse 60% 55% at 66% 104%,#7A4827 0%,transparent 100%),linear-gradient(100deg,#3E2111 0%,#472513 52%,#2C170C 78%,var(--choco) 100%);color:var(--ivory)}
+.hero::before{content:"";position:absolute;inset:-20% -10%;background:repeating-linear-gradient(115deg,transparent 0 140px,rgba(255,226,190,.05) 140px 230px,transparent 230px 330px);filter:blur(14px);animation:drift 18s linear infinite alternate;pointer-events:none}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(to top,var(--choco),transparent);pointer-events:none}
+@keyframes drift{to{transform:translateX(80px)}}
+.hero-grid{position:relative;height:var(--h);max-width:calc(var(--h)*1.62);margin:0 auto}
+.portrait{position:absolute;left:0;top:calc(var(--h)*-.035);width:calc(var(--h)*.8)}
+/* The mask only hides the backdrop to the right of the figure; the photo itself is untouched. */
+.portrait img{width:100%;height:auto;--m:url(data:image/png;base64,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);-webkit-mask:var(--m) 0 0/100% 100% no-repeat;mask:var(--m) 0 0/100% 100% no-repeat;animation:settle 2.2s var(--ease) var(--d0) backwards}
+@keyframes settle{from{transform:scale(1.07);opacity:0;filter:brightness(.35)}to{filter:brightness(1)}}
+.hero-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;height:max(500px,min(var(--h),100svh));margin-left:calc(var(--h)*.8);padding:68px clamp(12px,2.4vw,40px) 12px 0}
+.hero-copy>*{animation:rise 1s var(--ease) calc(var(--d0) + var(--n,0)*.11s + .15s) backwards}
+.hero-copy>:nth-child(2){--n:1}.hero-copy>:nth-child(3){--n:2}.hero-copy>:nth-child(4){--n:3}.hero-copy>:nth-child(5){--n:4}.hero-copy>:nth-child(6){--n:5}.hero-copy>:nth-child(7){--n:6}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}}
+.hero-copy>.logo-lg{animation-name:wipe}
+.hero-copy>.rule,.hero-copy>.dash{animation-name:draw}
+.hero-copy>.name{animation-name:unveil;animation-duration:1.2s}
+@keyframes unveil{from{clip-path:inset(-.2em -.2em 100%);transform:translateY(.5em)}to{clip-path:inset(-.2em -.2em -.3em)}}
+/* Gentle depth on scroll, run by the browser itself where supported */
+@supports (animation-timeline:scroll()){
+ @media(min-width:760px) and (prefers-reduced-motion:no-preference){
+  .portrait{animation:sink linear both;animation-timeline:scroll();animation-range:0 100vh}
+  .hero-copy{animation:leave linear both;animation-timeline:scroll();animation-range:0 100vh}
+ }
+}
+@keyframes sink{to{transform:translateY(7%)}}
+@keyframes leave{60%{opacity:1}to{transform:translateY(14%);opacity:.25}}
+[lang=ar] .role{margin-right:0;font-size:clamp(14px,1.5vw,21px)}
+[lang=ar] .name{line-height:1.3}
+[lang=ar] .headline{line-height:1.7}
+.logo-lg{--logo-w:clamp(190px,24vw,340px)}
+.rule{width:min(440px,90%);height:1px;margin:clamp(20px,2.6vw,34px) 0;background:linear-gradient(90deg,transparent,var(--copper),transparent)}
+.name{font-size:clamp(38px,4.8vw,68px);font-weight:600}
+.name .last{background:linear-gradient(100deg,#E0A877,var(--copper-deep));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin-top:14px;font-family:var(--display);font-size:clamp(10px,1.15vw,16px);letter-spacing:.3em;font-weight:400;margin-right:-.3em}
+.headline{margin-top:clamp(20px,2.6vw,34px);font-family:var(--display);font-weight:300;font-size:clamp(20px,2.1vw,27px);line-height:1.4;max-width:24ch;color:rgba(244,237,224,.88)}
+.headline em{font-family:var(--serif);font-size:1.22em;color:var(--copper);font-weight:500}
+.dash{width:56px;height:1px;background:var(--copper);margin:clamp(20px,2.3vw,30px) 0}
+.hero .btn{color:var(--ivory)}
+.hero .btn svg{width:12px;height:12px;fill:currentColor}
+.rec{position:absolute;z-index:1;right:clamp(16px,4vw,40px);bottom:22px;display:flex;align-items:center;gap:10px;color:rgba(244,237,224,.7)}
+.rec i{width:8px;height:8px;border-radius:50%;background:#D0573A;animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+@media(max-width:759px){
+ .hero{background:radial-gradient(ellipse 90% 40% at 45% 26%,#8A5530 0%,#5A321B 50%,transparent 100%),linear-gradient(#3E2111,#472513 calc(min(100vw,560px)*.8),var(--choco) calc(min(100vw,560px)*1.36))}
+ .hero::after{display:none}
+ .hero-grid{height:auto;max-width:none}
+ .portrait{position:relative;top:0;width:min(100%,560px);margin:0 auto;padding-top:24px}
+ .portrait::after{content:"";position:absolute;inset:auto -50vw 0;height:30%;background:linear-gradient(to top,var(--choco) 12%,transparent)}
+ .hero-copy{height:auto;margin:-84px 0 0;padding:0 16px 88px}
+ .hero-copy .logo-lg{display:none}
+ .role{font-size:12px}
+ .rule{margin:0 0 20px}
+}
+</style>
+<section class="hero" id="home" aria-label="Introduction" data-ar-label="مقدمة">
+ <div class="hero-grid">
+  <div class="portrait">
+   <img src="media/portrait-wide.jpg" alt="Khaled Hassan, video editor and videographer, arms crossed in a dark shirt" width="870" height="1254" fetchpriority="high">
+  </div>
+  <div class="hero-copy">
+   <div class="logo logo-lg" data-logo role="img" aria-label="RIVO Production"></div>
+   <div class="rule" aria-hidden="true"></div>
+   <h1 class="name"><span data-ar="خالد">Khaled</span> <span class="last" data-ar="حسن">Hassan</span></h1>
+   <p class="role" data-ar="مونتير ومصوّر فيديو">VIDEO EDITOR &amp; VIDEOGRAPHER</p>
+   <p class="headline" data-ar="أصنع قصصًا بصرية بروحٍ *سينمائية*.">Creating Visual Stories Through <em>Cinematic</em> Filmmaking.</p>
+   <div class="dash" aria-hidden="true"></div>
+   <a class="btn" href="#work"><span data-ar="شاهد أعمالي">Explore My Work</span> <svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg></a>
+  </div>
+ </div>
+ <div class="rec mono" aria-hidden="true"><i></i><span id="tc">00:00:00:00</span></div>
+</section>
+
+<!-- ===================== SELECTED WORK ===================== -->
+<style>
+.block{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
+.sec-head .mono{color:var(--copper-deep);display:block;margin-bottom:14px}
+.sec-head h2{font-size:clamp(34px,4.6vw,58px)}
+.sec-head p{max-width:44ch;color:var(--umber)}
+.note{margin-top:28px;font-size:14px;color:var(--umber)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 26px}
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{display:flex;flex-direction:column}
+.thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:var(--brown);border-radius:4px}
+.thumb img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .6s}
+.thumb::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,17,11,.55),transparent 55%);transition:opacity .4s}
+.play{position:absolute;z-index:1;left:50%;top:50%;width:66px;height:66px;margin:-33px 0 0 -33px;border-radius:50%;display:grid;place-items:center;background:rgba(28,17,11,.45);border:1px solid rgba(244,237,224,.8);backdrop-filter:blur(4px);transition:transform .4s var(--ease),background .4s}
+.play svg{width:18px;height:18px;fill:var(--ivory);margin-left:3px}
+.dur{position:absolute;z-index:1;right:12px;bottom:12px;color:var(--ivory)}
+.thumb::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(28,17,11,.38);opacity:0;transition:opacity .5s}
+.watch{position:absolute;z-index:1;inset-inline-start:14px;bottom:10px;font-family:var(--display);font-size:14px;color:var(--ivory);opacity:0;translate:0 12px;transition:opacity .4s,translate .5s var(--ease)}
+.card h3 bdi{background:linear-gradient(var(--copper-deep),var(--copper-deep)) 0 100%/0 1px no-repeat;transition:background-size .6s var(--ease),color .4s}
+[dir=rtl] .card h3 bdi{background-position:100% 100%}
+@media(hover:hover){
+ .card:has(.thumb:hover) h3 bdi{background-size:100% 1px;color:var(--copper-deep)}
+ .thumb:hover::before{opacity:1}
+}
+.thumb:focus-visible::before,.thumb:focus-visible .watch{opacity:1;translate:none}
+.thumb:hover .watch{opacity:1;translate:none}
+.thumb:hover img{transform:scale(1.06)}
+.thumb:hover .play{transform:scale(1.12);background:var(--copper);border-color:var(--copper)}
+/* Empty portfolio: a camera viewfinder waiting for the first film */
+.empty{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:clamp(340px,40vw,480px);padding:64px 32px;border-radius:4px;color:var(--ivory);background:radial-gradient(ellipse 60% 80% at 50% 40%,#5A3820 0%,#2E1C11 60%,var(--choco) 100%)}
+.empty::before{content:"";position:absolute;inset:22px;pointer-events:none;--c:rgba(244,237,224,.45);background:linear-gradient(var(--c),var(--c)) 0 0/26px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 26px,linear-gradient(var(--c),var(--c)) 100% 0/26px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 26px,linear-gradient(var(--c),var(--c)) 0 100%/26px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 26px,linear-gradient(var(--c),var(--c)) 100% 100%/26px 1px,linear-gradient(var(--c),var(--c)) 100% 100%/1px 26px;background-repeat:no-repeat}
+.empty h3{font-weight:300;font-size:clamp(26px,3.4vw,42px);line-height:1.2}
+.empty h3 em{font-family:var(--serif);font-weight:500;font-size:1.15em;color:var(--copper)}
+.empty p{margin:14px 0 30px;max-width:40ch;color:rgba(244,237,224,.8)}
+.empty .btn{position:relative}
+.cat-empty{padding:48px 24px;border:1px solid var(--line);border-radius:4px;text-align:center;color:var(--umber)}
+.card-meta{display:flex;justify-content:space-between;gap:12px;margin-top:18px;color:var(--copper-deep)}
+.card h3{font-size:23px;margin-top:6px}
+.card .client{color:var(--umber);font-size:15px;margin-top:2px}
+.card .desc{color:var(--umber);font-size:15px;margin-top:10px;max-width:46ch}
+</style>
+<section class="block" id="work">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div><span class="mono" data-ar="01 · أعمال مختارة">01 · Selected Work</span><h2 data-ar="أفلام أفتخر بها">Films I’m proud of</h2></div>
+   <p id="workIntro" data-ar="اضغط على أي فيلم لمشاهدته هنا.">Press play on any film to watch it here.</p>
+  </div>
+  <div class="grid" id="featuredGrid"></div>
+ </div>
+</section>
+
+<!-- ===================== CATEGORIES ===================== -->
+<style>
+.cats{background:var(--paper)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:40px}
+.tab{display:inline-flex;align-items:center;gap:10px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);font-size:15px;transition:background .25s,color .25s,border-color .25s}
+.tab:hover{border-color:var(--copper-deep)}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--ivory);border-color:var(--ink)}
+.tab .count{font-family:var(--mono);font-size:11px;opacity:.65}
+.cat-intro{display:grid;grid-template-columns:auto 1fr;gap:8px 28px;align-items:baseline;border-top:1px solid var(--line);padding-top:26px;margin-bottom:36px}
+.cat-intro h3{font-size:clamp(28px,3.4vw,42px)}
+.cat-intro p{color:var(--umber);max-width:56ch}
+@media(max-width:640px){.cat-intro{grid-template-columns:1fr}}
+.cat-panel{animation:fade .5s var(--ease)}
+.cat-panel .card{animation:up .7s var(--ease) calc(var(--i,0)*.07s) backwards}
+@keyframes fade{from{opacity:0;transform:translateY(10px)}}
+</style>
+<section class="block cats" id="categories">
+ <div class="wrap">
+  <div class="sec-head rv">
+   <div><span class="mono" data-ar="02 · تصنيفات الفيديو">02 · Video Categories</span><h2 data-ar="تصفّح حسب المجال">Browse by industry</h2></div>
+   <p data-ar="اختر تصنيفًا لمشاهدة كل مشاريعه.">Pick a category to see every project in it.</p>
+  </div>
+  <div class="tabs stag" role="tablist" aria-label="Video categories" data-ar-label="تصنيفات الفيديو" id="tabs"></div>
+  <div id="catPanel" role="tabpanel" aria-labelledby=""></div>
+ </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<style>
+.about-grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(32px,5.5vw,80px);align-items:center}
+/* The portrait stays on the left in Arabic too, so it keeps looking at the text */
+[dir=rtl] .about-grid{direction:ltr}[dir=rtl] .about-copy{direction:rtl}
+/* Portrait: a framed close-up that opens like a shutter on scroll. Only the frame moves; the photo is untouched. */
+.about-photo{position:relative}
+.about-frame{position:relative;overflow:hidden;aspect-ratio:4/5;border-radius:4px;background:var(--brown);clip-path:inset(7% 5% round 4px);transition:clip-path 1.4s var(--ease)}
+.about-photo.in .about-frame{clip-path:inset(0 round 4px)}
+.about-frame img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;filter:brightness(.93);transform:scale(1.07);transition:transform 1.8s var(--ease),filter .9s var(--ease)}
+.about-photo.in img{transform:scale(1.01)}
+.about-frame::before{content:"";position:absolute;z-index:1;inset:22px;pointer-events:none;transition:inset .9s var(--ease);--c:rgba(244,237,224,.6);background:linear-gradient(var(--c),var(--c)) 0 0/26px 1px,linear-gradient(var(--c),var(--c)) 0 0/1px 26px,linear-gradient(var(--c),var(--c)) 100% 0/26px 1px,linear-gradient(var(--c),var(--c)) 100% 0/1px 26px,linear-gradient(var(--c),var(--c)) 0 100%/26px 1px,linear-gradient(var(--c),var(--c)) 0 100%/1px 26px;background-repeat:no-repeat}
+.about-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(28,17,11,.5),transparent 38%);pointer-events:none}
+.about-mark{position:absolute;z-index:1;right:-1px;bottom:-1px;padding:22px 1px 1px 26px;background:var(--ivory);border-top-left-radius:4px}
+.about-mark .logo{--logo-w:clamp(84px,9vw,118px);color:var(--brown)}
+@media(hover:hover){
+ .about-photo.in:hover img{transform:scale(1.045);filter:none}
+ .about-photo:hover .about-frame::before{inset:32px}
+}
+.about-copy .mono{display:block;color:var(--copper-deep);margin-bottom:14px}
+.about-copy h2{font-size:clamp(38px,5vw,64px);margin-bottom:clamp(20px,2.4vw,30px)}
+.about-copy h2 em{font-family:var(--serif);font-weight:500;font-size:1.14em;color:var(--copper-deep)}
+.about-lead{font-family:var(--display);font-weight:300;font-size:clamp(20px,1.95vw,25px);line-height:1.45;margin-bottom:26px;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.about-copy p:not(.about-lead){color:var(--umber);max-width:58ch}
+.about-copy p:not(.about-lead)+p{margin-top:16px}
+/* Achievements: the numbers count up once when they scroll into view */
+.feats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);margin-top:clamp(48px,7vw,96px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.feat{padding:clamp(28px,4vw,52px) 0}
+.feat+.feat{padding-inline-start:clamp(24px,5vw,72px);border-inline-start:1px solid var(--line)}
+.feat-n{display:block;font-family:var(--display);font-weight:300;font-size:clamp(60px,11.5vw,152px);line-height:1;letter-spacing:-.055em;white-space:nowrap;color:var(--brown)}
+.feat-n i{font-style:normal;color:var(--copper-deep)}
+.feat h3{margin-top:clamp(12px,1.6vw,20px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(26px,2.6vw,34px);letter-spacing:0;color:var(--copper-deep)}
+.feat p{margin-top:8px;max-width:36ch;color:var(--umber)}
+@media(max-width:600px){
+ .feats{grid-template-columns:minmax(0,1fr)}
+ .feat+.feat{padding-inline-start:0;border-inline-start:0;border-top:1px solid var(--line)}
+ .feat-n{font-size:clamp(76px,25vw,120px)}
+}
+/* Experience, skills and software */
+[lang=ar] :is(.feat h3,.years b+span){font-style:normal;line-height:1.5}
+[dir=rtl] section .craft{background:radial-gradient(ellipse 60% 90% at 88% 10%,#5A3820 0%,#2E1C11 58%,var(--choco) 100%)}
+[dir=rtl] .craft-skills li::after{transform-origin:right}
+.craft{margin-top:clamp(48px,7vw,96px);padding:clamp(32px,5vw,64px) clamp(22px,5vw,64px);border-radius:4px;color:var(--ivory);background:radial-gradient(ellipse 60% 90% at 12% 10%,#5A3820 0%,#2E1C11 58%,var(--choco) 100%)}
+.craft-top,.craft-soft{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:18px clamp(32px,6vw,88px)}
+.craft-top{align-items:center}
+.years b{display:block;font-family:var(--display);font-weight:300;font-size:clamp(96px,14vw,184px);line-height:.9;letter-spacing:-.06em;color:#F3DCC0}
+.years b i{font-style:normal;color:var(--copper)}
+.years b+span{display:block;margin-top:18px;font-family:var(--serif);font-style:italic;font-size:clamp(23px,2.2vw,29px);line-height:1.2}
+.craft ul{list-style:none}
+.craft-skills{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(20px,3vw,40px)}
+.craft-skills li{position:relative;padding:22px 0;font-family:var(--display);font-size:clamp(15px,1.4vw,18px);line-height:1.35;border-bottom:1px solid rgba(244,237,224,.16);transition:color .4s,padding-inline-start .5s var(--ease)}
+.craft-skills li::after{content:"";position:absolute;left:0;bottom:-1px;width:100%;height:1px;background:var(--copper);transform:scaleX(0);transform-origin:left;transition:transform .7s var(--ease)}
+.craft-soft{align-items:baseline;margin-top:clamp(36px,5vw,60px)}
+.craft-soft .mono{color:var(--copper);font-weight:400}
+.craft-soft ul{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 24px}
+.craft-soft li{font-size:13px;line-height:1.4;color:rgba(244,237,224,.72)}
+.craft-soft li b{display:block;font-family:var(--display);font-weight:400;font-size:clamp(18px,1.7vw,22px);color:var(--ivory);transition:color .4s}
+@media(hover:hover){
+ .craft-skills li:hover{color:#F3DCC0;padding-inline-start:10px}
+ .craft-skills li:hover::after{transform:none}
+ .craft-soft li:hover b{color:var(--copper)}
+}
+@media(min-width:761px) and (max-width:1080px){
+ .about-grid{align-items:stretch}
+ .about-frame{aspect-ratio:auto;height:100%}
+ .about-frame img{position:absolute;inset:0;object-position:88% 12%}
+}
+@media(max-width:760px){
+ .about-grid,.craft-top,.craft-soft{grid-template-columns:minmax(0,1fr)}
+ .craft-skills li{padding:18px 0}
+}
+@media(max-width:460px){
+ .craft-skills{grid-template-columns:minmax(0,1fr)}
+ .craft-soft ul{flex-direction:column}
+}
+</style>
+<section class="block" id="about">
+ <div class="wrap">
+  <div class="about-grid">
+   <div class="about-photo rv">
+    <div class="about-frame"><img src="media/portrait.jpg" alt="Portrait of Khaled Hassan in warm, cinematic light" width="715" height="1254" loading="lazy"></div>
+    <div class="about-mark" aria-hidden="true"><div class="logo" data-logo></div></div>
+   </div>
+   <div class="about-copy">
+    <div class="rv">
+     <span class="mono" data-ar="03 — نبذة عني">03 — About Me</span>
+     <h2 data-ar="خلف *العدسة*">Behind the <em>Lens</em></h2>
+     <p class="about-lead" data-ar="أنا خالد حسن، مونتير ومصوّر فيديو بخبرة تتجاوز 3 سنوات في تحويل الأفكار إلى قصص بصرية مؤثرة.">I’m Khaled Hassan, a Video Editor &amp; Videographer with over 3 years of experience turning ideas into compelling visual stories.</p>
+    </div>
+    <div class="stag">
+     <p data-ar="يجمع عملي بين التصوير السينمائي والسرد الإبداعي واحترافية ما بعد الإنتاج، لأصنع محتوى جذابًا يصل إلى الجمهور ويمنح العلامات التجارية حضورًا حيًا.">My work combines cinematic filmmaking, creative storytelling, and professional post-production to create engaging content that connects with audiences and brings brands to life.</p>
+     <p data-ar="من الفكرة حتى التسليم النهائي، أعمل على أنواع مختلفة من الإنتاج، منها الإعلانات التجارية وريلز مواقع التواصل الاجتماعي والمحتوى المؤسسي والأفلام الترويجية.">From concept to final delivery, I work across different types of productions, including commercial videos, social media Reels, corporate content, and promotional films.</p>
+     <p data-ar="وبخبرة عملية في تشغيل الكاميرا والإضاءة والصوت وما بعد الإنتاج، أهتم بكل تفصيلة تجعل القصة البصرية مميزة.">With hands-on experience in camera operation, lighting, audio production, and post-production, I focus on every detail that makes a visual story stand out.</p>
+    </div>
+   </div>
+  </div>
+  <div class="feats rv">
+   <div class="feat"><span class="feat-n" role="img" aria-label="100+"><span data-count="100">100</span><i>+</i></span><h3 data-ar="عميل">Clients</h3><p data-ar="عملت مع أكثر من 100 عميل في مجالات مختلفة.">Worked with over 100 clients across different industries.</p></div>
+   <div class="feat"><span class="feat-n" role="img" aria-label="1,000+"><span data-count="1000">1,000</span><i>+</i></span><h3 data-ar="فيديو">Videos</h3><p data-ar="أنتجت أكثر من 1,000 فيديو وتوليت مونتاجها بنجاح.">Successfully produced and edited more than 1,000 videos.</p></div>
+  </div>
+  <div class="craft rv">
+   <div class="craft-top">
+    <p class="years"><b><span class="n" data-count="3">3</span><i>+</i></b><span data-ar="سنوات من الخبرة">Years of Experience</span></p>
+    <ul class="craft-skills stag" aria-label="Skills" data-ar-label="المهارات">
+     <li data-ar="مونتاج الفيديو">Video Editing</li><li data-ar="صناعة الأفلام السينمائية">Cinematic Filmmaking</li><li data-ar="تشغيل الكاميرا">Camera Operation</li><li data-ar="إعداد الإضاءة والصوت">Lighting &amp; Audio Setup</li><li data-ar="موشن جرافيك ومؤثرات بصرية">Motion Graphics &amp; VFX</li><li data-ar="تدريج الألوان">Color Grading</li>
+    </ul>
+   </div>
+   <div class="craft-soft">
+    <h3 class="mono" data-ar="البرامج">Software</h3>
+    <ul><li>Adobe <b>Premiere Pro</b></li><li>Adobe <b>After Effects</b></li><li>DaVinci <b>Resolve</b></li></ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<style>
+.contact{background:radial-gradient(ellipse 60% 80% at 80% 0%,#4A2E1C,var(--choco) 70%);color:var(--ivory)}
+.contact h2{font-size:clamp(40px,6.4vw,88px);max-width:14ch}
+.contact h2 em{font-family:var(--serif);font-weight:500;color:var(--copper)}
+.contact .lede{color:rgba(244,237,224,.78);max-width:48ch;margin:24px 0 48px}
+.channels{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+@media(max-width:860px){.channels{grid-template-columns:1fr}}
+.ch{display:flex;align-items:center;gap:18px;padding:24px;border:1px solid rgba(244,237,224,.16);border-radius:6px;text-decoration:none;transition:border-color .3s,background .3s,transform .3s var(--ease)}
+.ch:hover{border-color:var(--copper);background:rgba(198,138,92,.08);transform:translateY(-3px)}
+.ch svg{flex:none;width:30px;height:30px;fill:var(--copper)}
+.ch .mono{display:block;color:var(--copper);margin-bottom:4px}
+.ch .val{overflow-wrap:anywhere}
+.quick{margin-top:82.4px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;gap:14px;align-items:end;border-top:1px solid rgba(244,237,224,.14);padding-top:36px}
+@media(max-width:860px){.quick{grid-template-columns:1fr}}
+.quick label{display:block;margin-bottom:8px;color:rgba(244,237,224,.7)}
+.quick input,.quick select{width:100%;padding:14px 16px;border-radius:6px;border:1px solid rgba(244,237,224,.2);background:rgba(244,237,224,.05);color:var(--ivory);font:inherit}
+.quick select option{color:var(--ink)}
+.quick .btn{color:var(--ivory);justify-content:center}
+</style>
+<section class="block contact" id="contact">
+ <div class="wrap">
+  <span class="mono rv" style="color:var(--copper);display:block;margin-bottom:18px" data-ar="04 · تواصل معي">04 · Contact</span>
+  <div class="rv"><h2 data-ar="لنصوّر شيئًا *يستحق المشاهدة.*">Let’s film something <em>worth watching.</em></h2></div>
+  <p class="lede rv" data-ar="حدّثني عن مطعمك أو عيادتك أو علامتك التجارية أو مناسبتك. واتساب هو أسرع طريقة للتواصل معي.">Tell me about your restaurant, clinic, brand or event. WhatsApp is the fastest way to reach me.</p>
+  <div class="channels stag">
+   <a class="ch" id="waLink" href="#" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .2-1.2c-.1-.1-.3-.2-.5-.3z"/></svg>
+    <span><span class="mono" data-ar="واتساب">WhatsApp</span><span class="val" id="waVal"></span></span>
+   </a>
+   <a class="ch" id="igLink" href="#" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.3A4.7 4.7 0 1 0 16.7 12 4.7 4.7 0 0 0 12 7.3zm0 7.7a3 3 0 1 1 3-3 3 3 0 0 1-3 3zm6-7.9a1.1 1.1 0 1 1-1.1-1.1A1.1 1.1 0 0 1 18 7.1zM21.9 8.2a5.4 5.4 0 0 0-1.5-3.8 5.4 5.4 0 0 0-3.8-1.5C15.1 2.8 8.9 2.8 7.4 2.9a5.4 5.4 0 0 0-3.8 1.5A5.4 5.4 0 0 0 2.1 8.2c-.1 1.5-.1 6.1 0 7.6a5.4 5.4 0 0 0 1.5 3.8 5.4 5.4 0 0 0 3.8 1.5c1.5.1 7.7.1 9.2 0a5.4 5.4 0 0 0 3.8-1.5 5.4 5.4 0 0 0 1.5-3.8c.1-1.5.1-6.1 0-7.6zm-2 9.2a3.1 3.1 0 0 1-1.7 1.7c-1.2.5-4 .4-5.2.4s-4.1.1-5.2-.4a3.1 3.1 0 0 1-1.7-1.7c-.5-1.2-.4-4-.4-5.4s-.1-4.1.4-5.2a3.1 3.1 0 0 1 1.7-1.7c1.2-.5 4-.4 5.2-.4s4.1-.1 5.2.4a3.1 3.1 0 0 1 1.7 1.7c.5 1.2.4 4 .4 5.2s.1 4.2-.4 5.4z"/></svg>
+    <span><span class="mono" data-ar="إنستجرام">Instagram</span><span class="val" id="igVal"></span></span>
+   </a>
+   <a class="ch" id="mailLink" href="#">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm1 2.4V17h16V7.4l-8 5.3zM5.6 7l6.4 4.3L18.4 7z"/></svg>
+    <span><span class="mono" data-ar="البريد الإلكتروني · اضغط للإرسال">Email · tap to send</span><span class="val" id="mailVal"></span></span>
+   </a>
+  </div>
+
+  <form class="quick rv" id="quick" aria-label="Send a quick WhatsApp message" data-ar-label="أرسل رسالة سريعة على واتساب">
+   <div><label class="mono" for="qName" data-ar="اسمك">Your name</label><input id="qName" name="name" autocomplete="name" placeholder="e.g. Sara" data-ar-placeholder="مثال: سارة"></div>
+   <div><label class="mono" for="qType" data-ar="نوع المشروع">Project type</label><select id="qType" name="type"></select></div>
+   <a class="btn" id="qSend" href="#" rel="noopener" data-ar="راسلني على واتساب">Message on WhatsApp</a>
+  </form>
+ </div>
+</section>
+</main>
+
+<!-- ===================== FOOTER ===================== -->
+<style>
+.foot{background:var(--choco);color:rgba(244,237,224,.55);padding:28px 0;border-top:1px solid rgba(244,237,224,.1)}
+.foot .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+.foot a{text-decoration:none}.foot a:hover{color:var(--copper)}
+</style>
+<footer class="foot">
+ <div class="wrap mono"><span>© <span id="yr">2026</span> RIVO Production · <span data-ar="خالد حسن">Khaled Hassan</span></span><a href="#home" data-ar="العودة إلى الأعلى ↑">Back to top ↑</a></div>
+</footer>
+
+<!-- ===================== VIDEO PLAYER (modal) ===================== -->
+<style>
+.player{margin:auto;width:min(1080px,calc(100% - 32px),max(480px,calc((100dvh - 215px)*16/9)));max-height:calc(100% - 32px);border:0;border-radius:8px;background:var(--choco);color:var(--ivory);padding:0;overflow:auto}
+.player::backdrop{background:rgba(12,7,4,.86);backdrop-filter:blur(6px)}
+.player,.player::backdrop{opacity:0;transition:opacity .35s,transform .45s var(--ease),overlay .45s allow-discrete,display .45s allow-discrete}
+.player{transform:translateY(18px) scale(.97)}
+.player[open],.player[open]::backdrop{opacity:1;transform:none}
+@starting-style{.player[open],.player[open]::backdrop{opacity:0}.player[open]{transform:translateY(18px) scale(.97)}}
+[dir=rtl] :is(#plPrev,#plNext){transform:scaleX(-1)}
+.player{scrollbar-width:thin;scrollbar-color:var(--umber) var(--choco)}
+.player video{width:100%;aspect-ratio:16/9;max-height:max(200px,calc(100dvh - 215px));object-fit:contain;background:#000}
+@media(max-width:700px){.player video{max-height:max(200px,calc(100dvh - 300px))}}
+/* Vertical films (Reels, TikTok): film on the left, details on the right */
+@media(min-width:701px){
+ .player.tall{width:fit-content;max-width:calc(100% - 32px)}
+ .player.tall[open]{display:flex}
+ .player.tall video{flex:none;width:auto;height:min(800px,calc(100dvh - 32px));max-height:none}
+ .player.tall .pl-info{grid-template-columns:1fr;align-content:end;width:340px;min-width:0}
+}
+.pl-info{display:grid;grid-template-columns:1fr auto;gap:16px 24px;padding:22px 24px 26px;align-items:start}
+#plError{padding:14px 24px;background:var(--brown);font-size:15px}
+.pl-info .mono{color:var(--copper)}
+.pl-info h3{font-size:clamp(22px,2.4vw,30px);margin:6px 0 4px}
+.pl-info .sub{color:rgba(244,237,224,.6);font-size:15px}
+.pl-info .desc{color:rgba(244,237,224,.82);margin-top:10px;max-width:62ch}
+.pl-ctrl{display:flex;gap:8px}
+.pl-ctrl button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(244,237,224,.25);display:grid;place-items:center;transition:border-color .2s,background .2s}
+.pl-ctrl button:hover{border-color:var(--copper);background:rgba(198,138,92,.12)}
+@media(max-width:600px){.pl-info{grid-template-columns:1fr}}
+</style>
+<dialog class="player" id="player" aria-labelledby="plTitle">
+ <video id="plVideo" controls playsinline preload="none"></video>
+ <p id="plError" role="alert" hidden data-ar="تعذّر تشغيل الفيديو الآن.">This video can’t be played right now.</p>
+ <div class="pl-info">
+  <div>
+   <span class="mono" id="plCat"></span>
+   <h3 id="plTitle"></h3>
+   <div class="sub" id="plSub"></div>
+   <p class="desc" id="plDesc"></p>
+  </div>
+  <div class="pl-ctrl">
+   <button type="button" id="plPrev" aria-label="Previous video" data-ar-label="الفيديو السابق">←</button>
+   <button type="button" id="plNext" aria-label="Next video" data-ar-label="الفيديو التالي">→</button>
+   <button type="button" id="plClose" aria-label="Close player" data-ar-label="إغلاق المشغّل">✕</button>
+  </div>
+ </div>
+</dialog>
+
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.loader{display:none}.js .rv:not(.in),.js .rv:not(.in) h2,.js .stag:not(.in)>*{opacity:1;translate:none;clip-path:none}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script src="projects.js"></script>
+<script>
+/* ---------- Reusable components ---------- */
+// Plain file names in projects.js are looked up in media/videos and media/posters
+const inFolder = (dir, f) => !f || f.includes("/") ? f || "" : dir + f;
+const PROJECTS = window.RIVO_PROJECTS.map((p, i) => ({
+  ...p, id: "film-" + i,
+  video: inFolder("media/videos/", p.video),
+  poster: inFolder("media/posters/", p.thumbnail)
+}));
+const CATS = window.RIVO_CATEGORIES, CATS_AR = window.RIVO_CATEGORIES_AR || {}, CONTACT = window.RIVO_CONTACT;
+const $ = (s, el = document) => el.querySelector(s);
+const root = document.documentElement, calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- Language ----------
+   Page text: English is in the HTML, Arabic in data-ar next to it. Text made by the script is below. */
+const TEXT = {
+  en: { play: "Play", watch: "Watch film", soon: "Films in this category are coming soon.", emptyTitle: "New films, *coming soon.*", emptyText: "The portfolio is being prepared. Until then, tell me about your project.", touch: "Get in touch",
+    open: "Open menu", close: "Close menu", hi: (me, name) => `Hi ${me}${name ? ", I'm " + name : ""}. I'd like to talk about a video project.`, type: " Type: " },
+  ar: { play: "تشغيل", watch: "شاهد الفيلم", soon: "أفلام هذا التصنيف قريبًا.", emptyTitle: "أفلام جديدة *قريبًا.*", emptyText: "يجري تجهيز الأعمال. وحتى ذلك الحين، حدّثني عن مشروعك.", touch: "تواصل معي",
+    open: "فتح القائمة", close: "إغلاق القائمة", hi: (me, name) => `مرحبًا ${me}${name ? "، أنا " + name : ""}. أود التحدث عن مشروع فيديو.`, type: " النوع: " }
+};
+let lang = root.lang === "ar" ? "ar" : "en";
+const t = k => TEXT[lang][k];
+const pick = (o, k) => lang === "ar" && o[k + "Ar"] || o[k];          // Arabic if it exists, otherwise English
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const accent = s => esc(s).replace(/\*([^*]+)\*/g, "<em>$1</em>");   // *word* becomes the copper accent
+const catText = (k, i) => lang === "ar" && CATS_AR[k]?.[i] || (i ? CAT_BLURB[k] : CATS[k]) || "";
+const PLAY_ICON = '<svg viewBox="0 0 10 12" aria-hidden="true"><path d="M0 0l10 6-10 6z"/></svg>';
+
+function Logo() {
+  return `<svg class="word" viewBox="60 52 1248 339" aria-hidden="true"><path fill-rule="evenodd" d="M60 52H290A106 106 0 0 1 308 262L405 390H307L176 204H274A42.5 42.5 0 0 0 274 119H60ZM60 204H158L201 266H137V390H60ZM462 52H540V390H462ZM584 52H674L777 307L880 52H970L827 390H730ZM1138 52a169.5 169.5 0 1 0 0 339a169.5 169.5 0 1 0 0-339ZM1081 130L1241 222L1081 315Z"/></svg><span class="sub" aria-hidden="true">${[..."PRODUCTION"].map(c => `<span>${c}</span>`).join("")}</span>`;
+}
+
+function ProjectCard(p, { showDesc = false, i = 0, reveal = false } = {}) {
+  return `<article class="card${reveal ? " rv" : ""}" style="--i:${i % 3}">
+    <button class="thumb" type="button" data-play="${esc(p.id)}" aria-label="${t("play")} ${esc(pick(p, "title"))}">
+      ${p.poster ? `<img src="${esc(p.poster)}" alt="" loading="lazy" decoding="async" width="960" height="540" onerror="this.remove()">` : ""}
+      <span class="play">${PLAY_ICON}</span>
+      <span class="watch" aria-hidden="true">${t("watch")}</span>
+      ${p.duration ? `<span class="dur mono">${esc(p.duration)}</span>` : ""}
+    </button>
+    <div class="card-meta mono"><span>${esc(catText(p.category, 0))}</span><span>${esc(p.year)}</span></div>
+    <h3><bdi>${esc(pick(p, "title"))}</bdi></h3>
+    ${p.client ? `<div class="client">${esc(p.client)}</div>` : ""}
+    ${showDesc && p.description ? `<p class="desc">${esc(pick(p, "description"))}</p>` : ""}
+  </article>`;
+}
+
+const CAT_BLURB = {
+  commercial: "Product films, brand spots and launch ads.",
+  food: "Menu films, chef and coffee stories, and service reels.",
+  medical: "Clinic tours and treatment explainers for patients.",
+  corporate: "Company profiles, interviews and internal films.",
+  educational: "Course trailers and lesson series.",
+  events: "Weddings, conferences and launches."
+};
+
+
+/* ---------- Selected work ---------- */
+const featured = PROJECTS.filter(p => p.featured), shown = featured.length ? featured : PROJECTS.slice(0, 6);
+function renderWork(reveal) {
+  if (PROJECTS.length) { $("#featuredGrid").innerHTML = shown.map((p, i) => ProjectCard(p, { showDesc: true, i, reveal })).join(""); return; }
+  $("#workIntro").hidden = true;
+  $("#featuredGrid").className = "";
+  $("#featuredGrid").innerHTML = `<div class="empty">
+    <h3>${accent(t("emptyTitle"))}</h3>
+    <p>${t("emptyText")}</p>
+    <a class="btn" href="#contact">${t("touch")}</a>
+  </div>`;
+}
+
+/* ---------- Categories (tabs) ---------- */
+const keys = Object.keys(CATS);
+const tabs = $("#tabs"), panel = $("#catPanel");
+let cat = keys[0];
+function renderTabs() {
+  tabs.innerHTML = keys.map(k => {
+    const n = PROJECTS.filter(p => p.category === k).length;
+    return `<button class="tab" role="tab" id="tab-${k}" data-cat="${k}" aria-selected="${k === cat}" aria-controls="catPanel" tabindex="${k === cat ? 0 : -1}">${esc(catText(k, 0))}${n ? `<span class="count">${n}</span>` : ""}</button>`;
+  }).join("");
+}
+function showCategory(k, focus) {
+  cat = k;
+  tabs.querySelectorAll(".tab").forEach(b => {
+    const on = b.dataset.cat === k;
+    b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+    if (on && focus) b.focus();
+  });
+  const list = PROJECTS.filter(p => p.category === k);
+  panel.setAttribute("aria-labelledby", "tab-" + k);
+  panel.innerHTML = `<div class="cat-panel">
+    <div class="cat-intro"><h3>${esc(catText(k, 0))}</h3><p>${esc(catText(k, 1))}</p></div>
+    ${list.length ? `<div class="grid">${list.map((p, i) => ProjectCard(p, { showDesc: true, i })).join("")}</div>` : `<p class="cat-empty">${t("soon")}</p>`}
+  </div>`;
+}
+tabs.addEventListener("click", e => { const b = e.target.closest(".tab"); if (b) showCategory(b.dataset.cat); });
+tabs.addEventListener("keydown", e => {
+  if (!["ArrowRight", "ArrowLeft"].includes(e.key)) return;
+  const forward = (e.key === "ArrowRight") === (lang === "en");
+  showCategory(keys[(keys.indexOf(cat) + (forward ? 1 : -1) + keys.length) % keys.length], true);
+});
+
+/* ---------- Video player ---------- */
+const player = $("#player"), video = $("#plVideo");
+let current = 0;
+function openVideo(id) {
+  current = PROJECTS.findIndex(p => p.id === id);
+  loadVideo();
+  if (!player.open) player.showModal();
+}
+function playerText() {
+  const p = PROJECTS[current];
+  $("#plCat").textContent = catText(p.category, 0);
+  $("#plTitle").innerHTML = `<bdi>${esc(pick(p, "title"))}</bdi>`;
+  $("#plSub").textContent = [p.client, p.duration, p.year].filter(Boolean).join(" · ");
+  $("#plDesc").textContent = pick(p, "description") || "";
+}
+function loadVideo() {
+  const p = PROJECTS[current];
+  playerText();
+  $("#plError").hidden = true;
+  $("#plPrev").hidden = $("#plNext").hidden = PROJECTS.length < 2;
+  video.poster = p.poster;
+  video.src = p.video;            // video only downloads when opened
+  video.play().catch(() => {});
+}
+video.addEventListener("error", () => { if (player.open && video.hasAttribute("src")) { player.classList.remove("tall"); $("#plError").hidden = false; } });
+// Fit the player to each film's own shape (widescreen, square or vertical)
+video.addEventListener("loadedmetadata", () => {
+  const w = video.videoWidth, h = video.videoHeight;
+  if (!w || !h) return;
+  video.style.aspectRatio = w + " / " + h;
+  player.classList.toggle("tall", h > w);
+});
+function step(d) { current = (current + d + PROJECTS.length) % PROJECTS.length; loadVideo(); }
+document.addEventListener("click", e => { const b = e.target.closest("[data-play]"); if (b) openVideo(b.dataset.play); });
+$("#plPrev").onclick = () => step(-1);
+$("#plNext").onclick = () => step(1);
+$("#plClose").onclick = () => player.close();
+player.addEventListener("click", e => { if (e.target === player) player.close(); });
+player.addEventListener("keydown", e => {
+  if (e.target === video) return;
+  const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+  if (d) step(lang === "ar" ? -d : d);
+});
+// The film pauses at once and is unloaded after the closing animation
+player.addEventListener("close", () => { if (player.open) return; video.pause(); setTimeout(() => { if (!player.open) { video.removeAttribute("src"); video.load(); } }, calm ? 0 : 450); });
+
+/* ---------- Contact ---------- */
+const waBase = "https://wa.me/" + CONTACT.whatsapp;
+$("#waVal").textContent = CONTACT.whatsappDisplay;
+$("#igLink").href = "https://www.instagram.com/" + CONTACT.instagram + "/";
+$("#igVal").textContent = "@" + CONTACT.instagram;
+$("#mailVal").textContent = CONTACT.email;
+$("#mailLink").href = "mailto:" + CONTACT.email;
+const qType = $("#qType");
+function updateQuick() {
+  const me = lang === "ar" ? "خالد" : "Khaled", say = s => waBase + "?text=" + encodeURIComponent(s);
+  $("#waLink").href = say(t("hi")(me, ""));
+  $("#qSend").href = say(t("hi")(me, $("#qName").value.trim()) + t("type") + qType.value + ".");
+}
+["input", "change"].forEach(ev => $("#quick").addEventListener(ev, updateQuick));
+$("#quick").addEventListener("submit", e => e.preventDefault());
+
+/* ---------- Header, nav, logo ---------- */
+document.querySelectorAll("[data-logo]").forEach(el => el.innerHTML = Logo());
+const head = $("#head"), nav = $("#nav"), menuBtn = $("#menuBtn");
+const onScroll = () => head.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+menuBtn.onclick = () => {
+  const open = nav.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", open);
+  menuBtn.setAttribute("aria-label", t(open ? "close" : "open"));
+};
+nav.addEventListener("click", e => { if (e.target.tagName === "A") { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", false); } });
+const links = [...nav.querySelectorAll("a")];
+const spy = new IntersectionObserver(entries => entries.forEach(en => {
+  if (en.isIntersecting) links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + en.target.id));
+}), { rootMargin: "-45% 0px -50% 0px" });
+document.querySelectorAll("main > section").forEach(s => spy.observe(s));
+
+/* ---------- Switching language ---------- */
+const english = new Map();      // the original English of every translated element
+document.querySelectorAll("[data-ar]").forEach(el => english.set(el, el.innerHTML));
+document.querySelectorAll("[data-ar-label],[data-ar-placeholder]").forEach(el => { el.dataset.enLabel = el.getAttribute("aria-label") || ""; el.dataset.enPlaceholder = el.placeholder || ""; });
+function applyLang(l, reveal) {
+  lang = l; root.lang = l; root.dir = l === "ar" ? "rtl" : "ltr";
+  if (l === "ar" && !$("#arFonts")) {
+    const f = document.createElement("link"); f.id = "arFonts"; f.rel = "stylesheet";
+    f.href = "https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600&family=Amiri&family=IBM+Plex+Sans+Arabic:wght@400;600&display=swap";
+    document.head.append(f);
+  }
+  english.forEach((en, el) => el.innerHTML = l === "ar" && el.dataset.ar ? accent(el.dataset.ar) : en);
+  document.querySelectorAll("[data-ar-label]").forEach(el => el.setAttribute("aria-label", l === "ar" ? el.dataset.arLabel : el.dataset.enLabel));
+  document.querySelectorAll("[data-ar-placeholder]").forEach(el => el.placeholder = l === "ar" ? el.dataset.arPlaceholder : el.dataset.enPlaceholder);
+  document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", b.dataset.lang === l));
+  menuBtn.setAttribute("aria-label", t(nav.classList.contains("open") ? "close" : "open"));
+  renderWork(reveal); renderTabs(); showCategory(cat);
+  const chosen = Math.max(qType.selectedIndex, 0);
+  qType.innerHTML = keys.map(k => `<option>${esc(catText(k, 0))}</option>`).join(""); qType.selectedIndex = chosen;
+  updateQuick();
+  if (player.open) playerText();
+}
+/** Changes language in place and keeps the visitor at the same spot on the page. */
+function switchLang(l) {
+  if (l === lang) return;
+  try { localStorage.setItem("rivo-lang", l); } catch {}
+  const go = () => {
+    const sec = [...document.querySelectorAll("main > section")].reverse().find(s => s.getBoundingClientRect().top <= innerHeight / 2);
+    const r = sec?.getBoundingClientRect(), at = r ? -r.top / r.height : 0;
+    applyLang(l);
+    if (sec) { const n = sec.getBoundingClientRect(); scrollTo({ top: scrollY + n.top + at * n.height, behavior: "instant" }); }
+  };
+  if (calm) go();
+  else if (document.startViewTransition) document.startViewTransition(go);
+  else { go(); document.body.animate([{ opacity: .2 }, { opacity: 1 }], 450); }
+}
+$(".lang").addEventListener("click", e => { const b = e.target.closest("button"); if (b) switchLang(b.dataset.lang); });
+applyLang(lang, true);
+root.classList.remove("wait");
+
+/* ---------- Scroll reveal (content stays readable if JS or motion is off) ---------- */
+const rv = new IntersectionObserver(entries => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add("in"); rv.unobserve(en.target); } }), { rootMargin: "99999px 0px -8% 0px" });      // anything already scrolled past counts as seen
+document.querySelectorAll(".rv,.stag").forEach(el => rv.observe(el));
+
+/* ---------- About: achievement counters (the final numbers are in the HTML, so they show without JS or motion) ---------- */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const count = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    count.unobserve(en.target);
+    const el = en.target, end = +el.dataset.count, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(Math.max((now - t0) / 2200, 0), 1);
+      el.textContent = Math.round(end * (1 - (1 - p) ** 4)).toLocaleString("en-US");
+      if (p < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }), { threshold: .6 });
+  document.querySelectorAll("[data-count]").forEach(el => { el.textContent = "0"; count.observe(el); });
+}
+
+/* ---------- Hero timecode ---------- */
+$("#yr").textContent = new Date().getFullYear();
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const tc = $("#tc"), pad = n => String(n).padStart(2, "0"), t0 = performance.now();
+  setInterval(() => {
+    if (scrollY > innerHeight * 1.3) return;      // rests while the hero is out of sight
+    const f = Math.floor((performance.now() - t0) / (1000 / 24)), s = Math.floor(f / 24);
+    tc.textContent = `${pad(Math.floor(s / 3600))}:${pad(Math.floor(s / 60) % 60)}:${pad(s % 60)}:${pad(f % 24)}`;
+  }, 1000 / 24);
+}
+</script>
+</body>
+</html>

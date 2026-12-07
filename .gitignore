@@ -1,0 +1,16 @@
+# This repository is public: only the public website belongs here
+.DS_Store
+.env
+.env.*
+!.env.example
+.dev.vars
+.wrangler/
+node_modules/
+config.php
+*.sql
+*.zip
+*.pem
+*.key
+hostinger/
+rivo-private/
+media/videos/
